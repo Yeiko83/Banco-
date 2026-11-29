@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply text-slate-800 antialiased; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+
+/* Impresión de certificados: solo se imprime el área marcada */
+@media print {
+  body * { visibility: hidden !important; }
+  .area-impresion, .area-impresion * { visibility: visible !important; }
+  .area-impresion { position: absolute; inset: 0; margin: 0; box-shadow: none !important; }
+}
