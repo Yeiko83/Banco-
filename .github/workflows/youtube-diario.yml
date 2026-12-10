@@ -64,9 +64,9 @@ jobs:
           CI: "true"
         run: |
           python scripts/limpiar.py
-          claude -p "Haz SOLO los pasos 1 a 4 del MODO DIARIO de CLAUDE.md: ejecuta python scripts/tendencias.py, elige una tendencia, investígala y escribe proyecto_actual/guion.json. Luego ejecuta python scripts/validar_guion.py y corrige el JSON hasta que sea válido. NO ejecutes pipeline.py ni generes voz, imágenes o video: eso lo hace el siguiente paso. Termina indicando la tendencia elegida." \
+          claude -p "Haz SOLO los pasos 1 a 4 del MODO DIARIO de CLAUDE.md: ejecuta python scripts/tendencias.py, elige una tendencia, investígala y escribe proyecto_actual/guion.json. Luego ejecuta python scripts/validar_guion.py y corrige el JSON hasta que sea válido. El paso 1 de la FASE 1 (limpiar.py) YA está hecho: no lo vuelvas a ejecutar. Nadie puede responder preguntas ni aprobar comandos, así que no pidas aprobación. NO ejecutes pipeline.py ni generes voz, imágenes o video: eso lo hace el siguiente paso. Termina indicando la tendencia elegida." \
             --allowedTools "Bash(python scripts/limpiar.py*)" "Bash(python scripts/tendencias.py*)" "Bash(python scripts/validar_guion.py*)" \
-                           "Bash(python3 scripts/tendencias.py*)" "Bash(python3 scripts/validar_guion.py*)" \
+                           "Bash(python3 scripts/limpiar.py*)" "Bash(python3 scripts/tendencias.py*)" "Bash(python3 scripts/validar_guion.py*)" \
                            "Read" "Write" "Edit" "Glob" "Grep" "WebSearch" "WebFetch"
           python scripts/validar_guion.py
 
